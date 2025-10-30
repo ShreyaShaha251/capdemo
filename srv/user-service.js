@@ -1,0 +1,9 @@
+const cds = require('@sap/cds');
+
+module.exports = cds.service.impl(async function () {
+  const { Books } = this.entities;
+
+  this.after('READ', Books, data => {
+    console.log('User viewed books');
+  });
+});
